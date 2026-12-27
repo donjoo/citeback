@@ -1,0 +1,14 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: docsqa
+      POSTGRES_USER: docsqa
+      POSTGRES_PASSWORD: docsqa
+    ports:
+      - "5433:5432"   # 5433 avoids clashing with a Postgres you may already have
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
