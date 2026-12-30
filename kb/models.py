@@ -1,4 +1,6 @@
 from django.db import models
+from pgvector.django import VectorField
+
 
 class Document(models.Model):
     path = models.CharField(max_length=300, unique=True)
@@ -11,6 +13,7 @@ class Chunk(models.Model):
     position = models.PositiveIntegerField()
     heading = models.TextField(blank=True)
     text = models.TextField()
+    embedding = VectorField(dimensions=384, null=True)
 
 
     
